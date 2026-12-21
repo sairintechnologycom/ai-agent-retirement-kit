@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "owners": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-10-15T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:hr-directory"],
+      "owner_id": "OWN-401",
+      "role": "Data Platform Owner",
+      "contact_ref": "data-owner@northwind-synthetic.example.invalid",
+      "team": "Data Engineering",
+      "backup_owner": null
+    },
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-10-15T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:hr-directory"],
+      "owner_id": "OWN-402",
+      "role": "Security Governance Reviewer",
+      "contact_ref": "security-reviewer@northwind-synthetic.example.invalid",
+      "team": "Security Governance",
+      "backup_owner": null
+    }
+  ],
+  "agents": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-08-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:repo/legacy-etl-agent/cron.yaml"],
+      "agent_id": "AGT-401",
+      "name": "Retired Nightly ETL Agent",
+      "owner_ref": "OWN-401",
+      "sponsor_ref": "OWN-401",
+      "business_purpose": "Decommissioned nightly warehouse summary agent.",
+      "environment": "production",
+      "deployment_ref": "cron://prod-us/legacy-etl-agent",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "custom-python",
+      "lifecycle": "Sundowned",
+      "risk": "critical",
+      "last_review": "2026-11-20T09:00:00Z",
+      "next_review": null,
+      "confirmation_status": "confirmed"
+    }
+  ],
+  "identities": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-08-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:idp-export"],
+      "identity_id": "IDN-401",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp://northwind-synthetic/svc-legacy-etl",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": ["AGT-401"]
+    }
+  ],
+  "credentials": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-08-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:vault-inventory"],
+      "credential_id": "CRD-401",
+      "identity_ref": "IDN-401",
+      "credential_type": "api_key_ref",
+      "vault_ref": "vault://synthetic/prod/legacy-etl-key",
+      "sharing_status": "dedicated",
+      "expires_at": "2027-01-01T00:00:00Z",
+      "rotation_status": "current",
+      "state": "active"
+    }
+  ],
+  "tools": [],
+  "permissions": [],
+  "data_uses": [],
+  "dependencies": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:scheduler-export"],
+      "dependency_id": "DEP-401",
+      "agent_id": "AGT-401",
+      "linked_workload": "cron-trigger://nightly-0200-utc",
+      "direction": "upstream",
+      "criticality": "critical",
+      "owner_ref": "OWN-401",
+      "status": "active_trigger"
+    }
+  ],
+  "findings": [],
+  "reviews": [],
+  "retirements": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-20T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:change-requests"],
+      "retirement_id": "RTM-401",
+      "agent_id": "AGT-401",
+      "change_ref": "CHG-2026-1120",
+      "status": "failed_closure_reopened",
+      "dependency_plan": "Disable cron-trigger://nightly-0200-utc and revoke IDN-401.",
+      "actions": ["Marked Sundowned prematurely; post-retirement check found active trigger."],
+      "retention_decision": "Retain warehouse output tables; purge transient agent logs.",
+      "verifier": "OWN-402",
+      "sign_off": null
+    }
+  ],
+  "evidence": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:scheduler-export"],
+      "evidence_id": "EVD-401",
+      "method": "imported_observation",
+      "source": "synthetic-scheduler-audit-2026-12-01.json",
+      "observed_at": "2026-12-01T08:45:00Z",
+      "fresh_until": "2026-12-31T08:45:00Z",
+      "scope": "AGT-401 trigger and identity status",
+      "outcome": "FAIL",
+      "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "reference": "evidence://synthetic/evd-401",
+      "retirement_ref": "RTM-401",
+      "verifier": "OWN-402",
+      "limitations": "Point-in-time scheduler and IdP snapshot."
+    }
+  ]
+}

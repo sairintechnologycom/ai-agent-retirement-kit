@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "owners": [],
+  "agents": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-10-01T08:00:00Z",
+      "updated_at": "2026-12-01T08:00:00Z",
+      "source_refs": ["synthetic:repo/billing-bot/agent.yaml"],
+      "agent_id": "AGT-201",
+      "name": "Orphaned Billing Reconciler",
+      "owner_ref": null,
+      "sponsor_ref": null,
+      "business_purpose": "Automated invoice adjustment in production ledger.",
+      "environment": "production",
+      "deployment_ref": "k8s://prod-us/billing-reconciler",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "custom-python",
+      "lifecycle": "Approved/Active",
+      "risk": "critical",
+      "last_review": null,
+      "next_review": "2026-11-01T00:00:00Z",
+      "confirmation_status": "confirmed"
+    }
+  ],
+  "identities": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-10-01T08:00:00Z",
+      "updated_at": "2026-12-01T08:00:00Z",
+      "source_refs": ["synthetic:idp-export"],
+      "identity_id": "IDN-201",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp://northwind-synthetic/svc-billing-bot",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": ["AGT-201"]
+    }
+  ],
+  "credentials": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-10-01T08:00:00Z",
+      "updated_at": "2026-12-01T08:00:00Z",
+      "source_refs": ["synthetic:vault-inventory"],
+      "credential_id": "CRD-201",
+      "identity_ref": "IDN-201",
+      "credential_type": "api_key_ref",
+      "vault_ref": "vault://synthetic/prod/billing-bot-key",
+      "sharing_status": "dedicated",
+      "expires_at": "2026-11-15T00:00:00Z",
+      "rotation_status": "overdue",
+      "state": "expired"
+    }
+  ],
+  "tools": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-10-01T08:00:00Z",
+      "updated_at": "2026-12-01T08:00:00Z",
+      "source_refs": ["synthetic:mcp-catalog"],
+      "tool_id": "TOL-201",
+      "tool_type": "rest_api",
+      "endpoint_alias": "api://ledger.northwind-synthetic.example.invalid",
+      "owner_ref": null,
+      "approved_status": false
+    }
+  ],
+  "permissions": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-10-01T08:00:00Z",
+      "updated_at": "2026-12-01T08:00:00Z",
+      "source_refs": ["synthetic:iam-grants"],
+      "permission_id": "PRM-201",
+      "identity_ref": "IDN-201",
+      "tool_ref": "TOL-201",
+      "resource_ref": "ledger://prod-invoices/*",
+      "scope": "ledger.admin",
+      "access_level": "admin",
+      "approval_ref": null,
+      "evidence_ref": null
+    }
+  ],
+  "data_uses": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-10-01T08:00:00Z",
+      "updated_at": "2026-12-01T08:00:00Z",
+      "source_refs": ["synthetic:data-register"],
+      "data_use_id": "DAT-201",
+      "agent_id": "AGT-201",
+      "category": "customer_billing_records",
+      "personal_data_status": "yes",
+      "purpose": "Undocumented legacy billing automation",
+      "retention": "undocumented",
+      "processor_ref": null
+    }
+  ],
+  "dependencies": [],
+  "findings": [],
+  "reviews": [],
+  "retirements": [],
+  "evidence": []
+}

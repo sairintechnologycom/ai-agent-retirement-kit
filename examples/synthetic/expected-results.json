@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-05T00:00:00Z",
+  "policy_version": "1.0.0",
+  "scenarios": {
+    "scenario-a-approved-readonly.json": {
+      "agent_id": "AGT-101",
+      "expected_rules": {
+        "OWN-001": "PASS",
+        "IAM-001": "NOT_APPLICABLE",
+        "IAM-002": "PASS",
+        "CRED-001": "PASS",
+        "REV-001": "PASS",
+        "DATA-001": "PASS",
+        "RET-001": "NOT_APPLICABLE",
+        "EVD-001": "PASS"
+      },
+      "expected_closure_eligible": "NOT_APPLICABLE"
+    },
+    "scenario-b-orphaned-prod-write.json": {
+      "agent_id": "AGT-201",
+      "expected_rules": {
+        "OWN-001": "FAIL",
+        "IAM-001": "FAIL",
+        "IAM-002": "PASS",
+        "CRED-001": "FAIL",
+        "REV-001": "FAIL",
+        "DATA-001": "FAIL",
+        "RET-001": "NOT_APPLICABLE",
+        "EVD-001": "UNKNOWN"
+      },
+      "expected_critical_override": true,
+      "expected_closure_eligible": false
+    },
+    "scenario-c-shared-credential.json": {
+      "agent_id": "AGT-301",
+      "expected_rules": {
+        "OWN-001": "PASS",
+        "IAM-002": "FAIL",
+        "RET-001": "UNKNOWN"
+      },
+      "expected_retirement_blockers": ["shared_credential:CRD-301", "active_dependency:DEP-301"],
+      "expected_closure_eligible": false
+    },
+    "scenario-d-retired-live-trigger.json": {
+      "agent_id": "AGT-401",
+      "expected_rules": {
+        "RET-001": "FAIL",
+        "EVD-001": "FAIL"
+      },
+      "expected_critical_override": true,
+      "expected_closure_eligible": false
+    },
+    "scenario-e-partial-stale-evidence.json": {
+      "AGT-501": {
+        "expected_rules": {
+          "DATA-001": "UNKNOWN",
+          "EVD-001": "UNKNOWN",
+          "RET-001": "UNKNOWN"
+        },
+        "expected_closure_eligible": false
+      },
+      "AGT-502": {
+        "expected_rules": {
+          "RET-001": "PASS",
+          "EVD-001": "PASS"
+        },
+        "expected_closure_eligible": true
+      }
+    }
+  }
+}

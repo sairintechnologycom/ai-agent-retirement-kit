@@ -1,0 +1,2 @@
+Sundown Community Edition — Third-Party Notices
+Standalone Markdown, PDF, CSV, and JSON files with zero runtime dependencies.

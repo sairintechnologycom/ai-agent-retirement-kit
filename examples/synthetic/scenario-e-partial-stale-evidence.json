@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "owners": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:hr-directory"],
+      "owner_id": "OWN-501",
+      "role": "Research Engineering Lead",
+      "contact_ref": "research-lead@northwind-synthetic.example.invalid",
+      "team": "Applied AI",
+      "backup_owner": "OWN-502"
+    },
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:hr-directory"],
+      "owner_id": "OWN-502",
+      "role": "Independent Security Verifier",
+      "contact_ref": "sec-verifier@northwind-synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+    }
+  ],
+  "agents": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:partial-import-2026-10"],
+      "agent_id": "AGT-501",
+      "name": "Partial Discovery Search Bot",
+      "owner_ref": "OWN-501",
+      "sponsor_ref": "OWN-501",
+      "business_purpose": "Internal literature search prototype undergoing retirement.",
+      "environment": "staging",
+      "deployment_ref": "k8s://staging/search-bot",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "llamaindex",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-15T09:00:00Z",
+      "next_review": "2026-12-15T09:00:00Z",
+      "confirmation_status": "confirmed"
+    },
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": ["synthetic:complete-closure-example"],
+      "agent_id": "AGT-502",
+      "name": "Cleanly Sundowned Digest Bot",
+      "owner_ref": "OWN-501",
+      "sponsor_ref": "OWN-501",
+      "business_purpose": "Weekly synthetic release digest (cleanly retired).",
+      "environment": "staging",
+      "deployment_ref": "k8s://staging/digest-bot",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Sundowned",
+      "risk": "low",
+      "last_review": "2026-12-01T09:00:00Z",
+      "next_review": null,
+      "confirmation_status": "confirmed"
+    }
+  ],
+  "identities": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": ["synthetic:idp-export"],
+      "identity_id": "IDN-502",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp://northwind-synthetic/svc-digest-bot",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": ["AGT-502"]
+    }
+  ],
+  "credentials": [],
+  "tools": [],
+  "permissions": [],
+  "data_uses": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:data-register"],
+      "data_use_id": "DAT-501",
+      "agent_id": "AGT-501",
+      "category": "unclassified_research_notes",
+      "personal_data_status": "unknown",
+      "purpose": "Staging search prototype",
+      "retention": "unknown",
+      "processor_ref": null
+    }
+  ],
+  "dependencies": [],
+  "findings": [],
+  "reviews": [],
+  "retirements": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-25T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:change-requests"],
+      "retirement_id": "RTM-501",
+      "agent_id": "AGT-501",
+      "change_ref": "CHG-2026-1125",
+      "status": "blocked_stale_evidence",
+      "dependency_plan": "Collect fresh IdP and cluster verification after partial import.",
+      "actions": ["Deployment scaled to 0; IdP verification evidence is stale."],
+      "retention_decision": "Pending data classification confirmation.",
+      "verifier": null,
+      "sign_off": null
+    },
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": ["synthetic:change-requests"],
+      "retirement_id": "RTM-502",
+      "agent_id": "AGT-502",
+      "change_ref": "CHG-2026-1128",
+      "status": "closed_verified",
+      "dependency_plan": "Dedicated identity IDN-502 disabled; no downstream consumers.",
+      "actions": [
+        "Disabled deployment k8s://staging/digest-bot",
+        "Disabled dedicated service principal IDN-502",
+        "Verified zero active triggers within staging scope"
+      ],
+      "retention_decision": "Retain change and verification records for 365 days.",
+      "verifier": "OWN-502",
+      "sign_off": "OWN-502 (independent sign-off 2026-12-04T09:00:00Z)"
+    }
+  ],
+  "evidence": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-15T09:00:00Z",
+      "updated_at": "2026-09-15T09:00:00Z",
+      "source_refs": ["synthetic:partial-import-2026-09-15"],
+      "evidence_id": "EVD-501",
+      "method": "manual_attestation",
+      "source": "synthetic-partial-export-2026-09-15.json",
+      "observed_at": "2026-09-15T09:00:00Z",
+      "fresh_until": "2026-10-15T09:00:00Z",
+      "scope": "AGT-501 staging deployment only (IdP not collected)",
+      "outcome": "UNKNOWN",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "reference": "evidence://synthetic/evd-501",
+      "retirement_ref": "RTM-501",
+      "verifier": "OWN-501",
+      "limitations": "Partial collection; evidence expired on 2026-10-15."
+    },
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T08:30:00Z",
+      "updated_at": "2026-12-04T08:30:00Z",
+      "source_refs": ["synthetic:idp-export-2026-12-04"],
+      "evidence_id": "EVD-502",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T08:30:00Z",
+      "fresh_until": "2027-03-04T08:30:00Z",
+      "scope": "IDN-502 disabled state and AGT-502 deployment removal",
+      "outcome": "PASS",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-502",
+      "retirement_ref": "RTM-502",
+      "verifier": "OWN-502",
+      "limitations": "Scoped to staging cluster and synthetic IdP export."
+    }
+  ]
+}

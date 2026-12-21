@@ -1,0 +1,148 @@
+{
+  "edition": "community",
+  "release_version": "1.0.0-rc.7",
+  "license_ref": "MIT (templates, samples) + CC-BY-4.0 (checklist, guidance)",
+  "supported_operating_systems": [
+    "macOS (tested in Phase 1)",
+    "Linux (CI)",
+    "Windows (untested in Phase 1)"
+  ],
+  "required_dependencies": [],
+  "included_assets": [
+    {
+      "path": "COVERAGE.md",
+      "size_bytes": 270,
+      "sha256": "03e8db2b583f166ad42d459d7a1c84f62dbd3f2542cf792d77a02b246ebe0756"
+    },
+    {
+      "path": "LICENSE.txt",
+      "size_bytes": 2185,
+      "sha256": "97b3d20aa7249129ad958a140fa151b5dc19ebf147309403a693cff4dff6e404"
+    },
+    {
+      "path": "START-HERE.md",
+      "size_bytes": 628,
+      "sha256": "f58d708e183b80f8579264108dbcf92189de87aea23540e05b5d128de4af96d7"
+    },
+    {
+      "path": "SUPPORT.md",
+      "size_bytes": 131,
+      "sha256": "fe0bf85d95bc66e99b7f521862c29832d17b9c26f69e528c786484dbd7ba4f39"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.txt",
+      "size_bytes": 128,
+      "sha256": "44e17d5349a5be786330dcfefea4bd7d901b3d84e6e00c480b772a8f7c403c3c"
+    },
+    {
+      "path": "checklist/Sundown-Agent-Retirement-Checklist.md",
+      "size_bytes": 1462,
+      "sha256": "b20f39ad730cb5369b897bcdb07c6532d15e5beaeca801a6a0e82254b62fb90b"
+    },
+    {
+      "path": "checklist/Sundown-Agent-Retirement-Checklist.pdf",
+      "size_bytes": 212332,
+      "sha256": "c1e63a40f9d1faaf4b3282d9027596118a6cbd8e610f711c1ab607dbe3788217"
+    },
+    {
+      "path": "examples/synthetic/README.md",
+      "size_bytes": 1264,
+      "sha256": "9309b20f2da214bbbd3fafc6c083d7806aaaed93a14ae71f7c067687f6fa360b"
+    },
+    {
+      "path": "examples/synthetic/expected-results.json",
+      "size_bytes": 1964,
+      "sha256": "36f8dcc8480bbed69ed33faef923864f9b1cf8b9ecc9309204f767617282a831"
+    },
+    {
+      "path": "examples/synthetic/scenario-a-approved-readonly.json",
+      "size_bytes": 5242,
+      "sha256": "9efcb7f0980fed3edaa1271882fb9aa06453025472c82ad6c203c71f324f1c42"
+    },
+    {
+      "path": "examples/synthetic/scenario-b-orphaned-prod-write.json",
+      "size_bytes": 3206,
+      "sha256": "9de494cc48701a827d009b7a2aca023a2a019ec12725628e26087db6e41f62fa"
+    },
+    {
+      "path": "examples/synthetic/scenario-c-shared-credential.json",
+      "size_bytes": 6338,
+      "sha256": "4ef88bb5c53b368d35f1128cef04779df50f92be0e50b1072e81fd31e497304d"
+    },
+    {
+      "path": "examples/synthetic/scenario-d-retired-live-trigger.json",
+      "size_bytes": 4567,
+      "sha256": "8e1bfc67b312b3b0a799c591c0287cae580c2fab60934179fd6b2a50253f9c93"
+    },
+    {
+      "path": "examples/synthetic/scenario-e-partial-stale-evidence.json",
+      "size_bytes": 6409,
+      "sha256": "c5a2ae4c416bbcd4dc3c007e5d383b44d2273e1a226a8618dc888ec9ba5ff4f8"
+    },
+    {
+      "path": "prompts/selected-prompts.json",
+      "size_bytes": 16580,
+      "sha256": "b2477cbb178ad918bb5e99b7ca934f58314f1888e83001462148aa8a25ee7ef2"
+    },
+    {
+      "path": "workspace/csv/blank-agents.csv",
+      "size_bytes": 214,
+      "sha256": "58883f1c7a9c456414dd6a1f9ca9c652374dff1c4a58c7326ee17adf782c42dc"
+    },
+    {
+      "path": "workspace/csv/blank-credentials.csv",
+      "size_bytes": 151,
+      "sha256": "fb05daa9a389cbec21ba1ca7a80914d24fb4645d1934bed713dfa742119e9ae2"
+    },
+    {
+      "path": "workspace/csv/blank-data_uses.csv",
+      "size_bytes": 133,
+      "sha256": "c5d10712a0844dcc6769ef55dfaf45e69ad16f39e448b1e6505c0688e5c2978e"
+    },
+    {
+      "path": "workspace/csv/blank-dependencies.csv",
+      "size_bytes": 128,
+      "sha256": "d37759a320743f9f015edd16fa4b3d12a75424b4a81d101891e026daaf09eb83"
+    },
+    {
+      "path": "workspace/csv/blank-evidence.csv",
+      "size_bytes": 184,
+      "sha256": "8b3c22aaa998b7668f0dc67e3b94e0d74103090939764af38e6a0a12ca5c73f4"
+    },
+    {
+      "path": "workspace/csv/blank-findings.csv",
+      "size_bytes": 178,
+      "sha256": "3ba91f3a6b4901d41cb7a24f50c24ffa5c41ef6dbdfada26ec1fbae3e505fc6f"
+    },
+    {
+      "path": "workspace/csv/blank-identities.csv",
+      "size_bytes": 118,
+      "sha256": "3c49d9c07ec834fc04395453a18a6ff6fe811c0cbf7a662f7890531cb613f8dd"
+    },
+    {
+      "path": "workspace/csv/blank-owners.csv",
+      "size_bytes": 94,
+      "sha256": "be023d6fe05a27a687b45e801984a0166dd1bf999d8028ad3e1c607a5dc997ac"
+    },
+    {
+      "path": "workspace/csv/blank-permissions.csv",
+      "size_bytes": 144,
+      "sha256": "bda1a3e584279989d01e7260bcb9c57248ae3ed0f62047f16e2b78244dbaacdc"
+    },
+    {
+      "path": "workspace/csv/blank-retirements.csv",
+      "size_bytes": 152,
+      "sha256": "493968cd7d568393a5580109975c08c10d1f6e0f119586dcda51f8413c034a54"
+    },
+    {
+      "path": "workspace/csv/blank-reviews.csv",
+      "size_bytes": 128,
+      "sha256": "18d22f115d708231d1c1c9ccd61a18543e67f7b5f1a70d73d699391a57964d82"
+    },
+    {
+      "path": "workspace/csv/blank-tools.csv",
+      "size_bytes": 109,
+      "sha256": "67b030ad42aad3f8951767c73dbbddb46afac5b42da87ded1cf07ac9575e4830"
+    }
+  ]
+}

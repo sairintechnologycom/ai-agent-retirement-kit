@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "owners": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:hr-directory"],
+      "owner_id": "OWN-101",
+      "role": "Platform Engineering Lead",
+      "contact_ref": "platform-lead@northwind-synthetic.example.invalid",
+      "team": "Core Platform",
+      "backup_owner": "OWN-102"
+    },
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:hr-directory"],
+      "owner_id": "OWN-102",
+      "role": "Security Governance Lead",
+      "contact_ref": "sec-gov@northwind-synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+    }
+  ],
+  "agents": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:repo/docs-helper/agent.yaml"],
+      "agent_id": "AGT-101",
+      "name": "Internal Docs Summarizer",
+      "owner_ref": "OWN-101",
+      "sponsor_ref": "OWN-102",
+      "business_purpose": "Read-only internal engineering handbook Q&A.",
+      "environment": "production",
+      "deployment_ref": "k8s://prod-eu/docs-helper",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "low",
+      "last_review": "2026-11-15T10:00:00Z",
+      "next_review": "2027-02-15T10:00:00Z",
+      "confirmation_status": "confirmed"
+    }
+  ],
+  "identities": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:idp-export"],
+      "identity_id": "IDN-101",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp://northwind-synthetic/svc-docs-helper",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": ["AGT-101"]
+    }
+  ],
+  "credentials": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:vault-inventory"],
+      "credential_id": "CRD-101",
+      "identity_ref": "IDN-101",
+      "credential_type": "oidc_workload_identity",
+      "vault_ref": "vault://synthetic/prod/docs-helper-oidc",
+      "sharing_status": "dedicated",
+      "expires_at": "2027-06-01T00:00:00Z",
+      "rotation_status": "current",
+      "state": "active"
+    }
+  ],
+  "tools": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:mcp-catalog"],
+      "tool_id": "TOL-101",
+      "tool_type": "mcp_server",
+      "endpoint_alias": "mcp://docs-index.northwind-synthetic.example.invalid",
+      "owner_ref": "OWN-101",
+      "approved_status": true
+    }
+  ],
+  "permissions": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:iam-grants"],
+      "permission_id": "PRM-101",
+      "identity_ref": "IDN-101",
+      "tool_ref": "TOL-101",
+      "resource_ref": "kb://engineering-handbook",
+      "scope": "docs.read",
+      "access_level": "read",
+      "approval_ref": "CHG-2026-1101",
+      "evidence_ref": "EVD-101"
+    }
+  ],
+  "data_uses": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "source_refs": ["synthetic:data-register"],
+      "data_use_id": "DAT-101",
+      "agent_id": "AGT-101",
+      "category": "internal_technical_docs",
+      "personal_data_status": "no",
+      "purpose": "Answer employee questions from non-personal engineering documentation.",
+      "retention": "No prompt retention; 30-day audit metadata only.",
+      "processor_ref": "PROC-SYNTH-01"
+    }
+  ],
+  "dependencies": [],
+  "findings": [],
+  "reviews": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-15T10:00:00Z",
+      "updated_at": "2026-11-15T10:00:00Z",
+      "source_refs": ["synthetic:review-log"],
+      "review_id": "REV-101",
+      "agent_id": "AGT-101",
+      "reviewer": "OWN-102",
+      "decision": "approved",
+      "reviewed_at": "2026-11-15T10:00:00Z",
+      "next_review": "2027-02-15T10:00:00Z",
+      "exception_expiry": null
+    }
+  ],
+  "retirements": [],
+  "evidence": [
+    {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-15T10:00:00Z",
+      "updated_at": "2026-11-15T10:00:00Z",
+      "source_refs": ["synthetic:iam-export-2026-11-15"],
+      "evidence_id": "EVD-101",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-11-15.json",
+      "observed_at": "2026-11-15T09:30:00Z",
+      "fresh_until": "2027-02-15T09:30:00Z",
+      "scope": "IDN-101 read-only grants",
+      "outcome": "PASS",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "reference": "evidence://synthetic/evd-101",
+      "verifier": "OWN-102",
+      "limitations": "Point-in-time export; does not inspect runtime network traffic."
+    }
+  ]
+}
