@@ -47,4 +47,4 @@ How do you retire agents today, and what did this checklist miss? Open an issue.
 
 Templates, samples and prompts are MIT. The checklist and written guidance are CC BY 4.0. See [`LICENSE.txt`](LICENSE.txt). This kit is not a certification, audit opinion or legal advice.
 
-Made by Swati Sonawane. Paid editions that automate these checks are in preparation: [sundown-kit.vercel.app](https://sundown-kit.vercel.app).
+Made by Swati Sonawane. Paid editions that automate these checks are in preparation: [sundown-kit.vercel.app](https://sundown-kit.vercel.app/?src=github).
