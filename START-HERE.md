@@ -1,6 +1,6 @@
 # Sundown Community Edition — Quick Start
 
-**Version:** `1.0.0-rc.7` · **License:** MIT + CC BY 4.0 (see `LICENSE.txt`)
+**Version:** `1.0.0-rc.8` · **License:** MIT + CC BY 4.0 (see `LICENSE.txt`)
 
 ## Included Free Assets
 - `checklist/Sundown-Agent-Retirement-Checklist.pdf` (and `.md`)
