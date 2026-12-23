@@ -12,8 +12,8 @@ This kit helps you retire an agent in the right order and keep proof that it's g
 4. **Map dependencies.** List what feeds the agent and what relies on its output. Tell those owners, and agree on how work will drain.
 5. **Decide what happens to the data.** Choose purge or archive for logs, memory and stored outputs. Write down the retention window and who approved it.
 6. **Freeze, then drain.** Disable triggers and let running tasks finish. Use a temporary disable first, so you can undo it if something unexpected breaks.
-7. **Remove dedicated access.** Disable the agent's own service identity and revoke the credentials only it used.
-8. **Collect evidence.** After the change, check each system and record what you saw, when, what the check covered and when it goes stale. A ticket saying "revoked" records a request. It does not show the result.
+7. **Remove dedicated access.** Disable the agent's own service identity and revoke the credentials only it used. Then search the audit logs for anything the agent created itself (OAuth grants, app registrations, keys) and remove that too.
+8. **Collect evidence.** After the change, check each system and record what you saw, when, what the check covered and when it goes stale. A ticket saying "revoked" records a request. It does not show the result. Keep watching sign-in logs for the retired identity for a few weeks.
 9. **Get independent sign-off.** Have someone other than the person who did the work review the evidence before the agent is marked retired.
 
 If you can't check something, record it as **unknown**. Missing or stale evidence is never a pass.
@@ -31,6 +31,8 @@ Shorter tick-box version: [`checklist/`](checklist/) (Markdown and PDF).
 
 ## Start here
 
+Not sure you need this? [Check one retired agent in 2 minutes](https://sundown-kit.vercel.app/how-to-retire-an-ai-agent.html?src=github#check). The same page has a worked example with filled-in records and read-only commands for AWS, Google Cloud, Microsoft Graph and Kubernetes.
+
 1. Pick one agent you have retired, or plan to.
 2. Fill in one row each in `blank-agents.csv`, `blank-identities.csv` and `blank-credentials.csv`. Record vault references, **never secret values**.
 3. Work through the checklist. Shared credentials are the step to do before revoking anything.
@@ -47,4 +49,4 @@ How do you retire agents today, and what did this checklist miss? Open an issue.
 
 Templates, samples and prompts are MIT. The checklist and written guidance are CC BY 4.0. See [`LICENSE.txt`](LICENSE.txt). This kit is not a certification, audit opinion or legal advice.
 
-Made by Swati Sonawane. Paid editions that automate these checks are in preparation: [sundown-kit.vercel.app](https://sundown-kit.vercel.app/?src=github).
+Made by Swati Sonawane. A paid edition that checks your records for blockers is in preparation: [sundown-kit.vercel.app](https://sundown-kit.vercel.app/?src=github).
