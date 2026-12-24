@@ -1,6 +1,6 @@
 {
   "edition": "community",
-  "release_version": "1.0.0-rc.8",
+  "release_version": "1.0.0-rc.9",
   "license_ref": "MIT (templates, samples) + CC-BY-4.0 (checklist, guidance)",
   "supported_operating_systems": [
     "macOS (tested in Phase 1)",
@@ -22,7 +22,7 @@
     {
       "path": "START-HERE.md",
       "size_bytes": 823,
-      "sha256": "fd716ed6a0b9bd5c50484aa206204c1babbe8665d8f1ceb41f2a08ba29e943cb"
+      "sha256": "4e0cae73eb03a092569e127756aeb0e86ad1767d66fd9d0d30ddf8c623da2ea3"
     },
     {
       "path": "SUPPORT.md",
@@ -37,12 +37,12 @@
     {
       "path": "checklist/Sundown-Agent-Retirement-Checklist.md",
       "size_bytes": 1462,
-      "sha256": "36ab977b77faf1f91eeb57d173696966ac055aebc70b03b13a9d6e491d8829e0"
+      "sha256": "7e36a36ae8f93d534c0ccbb318eb4f998b4f99d1225d8d1ddb019e9620a36ffc"
     },
     {
       "path": "checklist/Sundown-Agent-Retirement-Checklist.pdf",
-      "size_bytes": 212706,
-      "sha256": "8f9e4d54877b934ddeca3cc0e8be442e54bebcf193043ef4305c977751360586"
+      "size_bytes": 212580,
+      "sha256": "90a39895c6bbd8f47e662c34862dbe923e929188d0bc6dee03313d07a2d1b59d"
     },
     {
       "path": "examples/synthetic/README.md",
@@ -82,7 +82,7 @@
     {
       "path": "prompts/selected-prompts.json",
       "size_bytes": 16580,
-      "sha256": "604b6488f5066fabece4f8eb2db81719913a8aea81a692fb4433233b9e14fdaa"
+      "sha256": "9958db76a64d09789c44a7281cd7f6a4cfa3b53fceff3ac5944ec271707360bc"
     },
     {
       "path": "tools/retire_check.py",

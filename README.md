@@ -30,7 +30,7 @@ For your own agent, point it at the folder with your filled-in templates:
 $ python3 tools/retire_check.py workspace/csv --agent AGT-001
 ```
 
-- **One readable file.** Python 3.9 or later, no packages to install, no network access. It only reads your records and changes nothing. Tested on macOS, not yet on Windows.
+- **One readable file.** Python 3.9 or later, no packages to install, no network access. It only reads your records and changes nothing. Tested on macOS, Linux and Windows Server 2025. On Windows, type `py` instead of `python3`.
 - **Missing is not a pass.** Anything blank, out of date or unclear is `UNKNOWN`, and the agent stays open.
 - **Made for CI too.** Exit code 0 means nothing is blocking, 1 means not ready, 2 means the records couldn't be read.
 - **What it can't see.** It doesn't look for schedules, webhooks or keys nobody wrote down, and it doesn't check permissions or open findings.
