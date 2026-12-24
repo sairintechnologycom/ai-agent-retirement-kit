@@ -11,18 +11,18 @@
   "included_assets": [
     {
       "path": "COVERAGE.md",
-      "size_bytes": 270,
-      "sha256": "03e8db2b583f166ad42d459d7a1c84f62dbd3f2542cf792d77a02b246ebe0756"
+      "size_bytes": 325,
+      "sha256": "b330483f5587c2c31b5111e962722f346ecf6e14c1d8a8417b2dc9ce8d4303a5"
     },
     {
       "path": "LICENSE.txt",
-      "size_bytes": 2185,
-      "sha256": "97b3d20aa7249129ad958a140fa151b5dc19ebf147309403a693cff4dff6e404"
+      "size_bytes": 2202,
+      "sha256": "79383d8f41dab09017a66eab4d5dfb6d8fa59c3697b5cc0ca1f27329bf525351"
     },
     {
       "path": "START-HERE.md",
-      "size_bytes": 628,
-      "sha256": "611cb62a15ea41520fbcfeefe44663c9b1d40d26e0a2c440009fd8cd6ee7558d"
+      "size_bytes": 823,
+      "sha256": "fd716ed6a0b9bd5c50484aa206204c1babbe8665d8f1ceb41f2a08ba29e943cb"
     },
     {
       "path": "SUPPORT.md",
@@ -31,8 +31,8 @@
     },
     {
       "path": "THIRD-PARTY-NOTICES.txt",
-      "size_bytes": 128,
-      "sha256": "44e17d5349a5be786330dcfefea4bd7d901b3d84e6e00c480b772a8f7c403c3c"
+      "size_bytes": 136,
+      "sha256": "c66efc960e389393f58e84e435d7d5cc9adce7267403bc82e18667c74219cecc"
     },
     {
       "path": "checklist/Sundown-Agent-Retirement-Checklist.md",
@@ -83,6 +83,11 @@
       "path": "prompts/selected-prompts.json",
       "size_bytes": 16580,
       "sha256": "604b6488f5066fabece4f8eb2db81719913a8aea81a692fb4433233b9e14fdaa"
+    },
+    {
+      "path": "tools/retire_check.py",
+      "size_bytes": 15151,
+      "sha256": "1600a0c350191651c2afb28a333c04b984b6c2afc8afc9e008c8fcfa5a185ff1"
     },
     {
       "path": "workspace/csv/blank-agents.csv",

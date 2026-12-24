@@ -2,7 +2,38 @@
 
 **Deleting an AI agent does not remove its access.** Its API key, service identity or schedule can stay live after the agent is gone.
 
-This kit helps you retire an agent in the right order and keep proof that it's gone. It is a checklist, 12 CSV templates, 5 prompts and 5 synthetic failure scenarios. There is nothing to install.
+This kit helps you retire an agent in the right order and keep proof that it's gone. It is a checklist, 12 CSV templates, a small script that checks them, 5 prompts and 5 synthetic failure scenarios.
+
+## Is this agent really ready to close?
+
+[`tools/retire_check.py`](tools/retire_check.py) reads the records you filled in and lists what still blocks the retirement. Try it on a synthetic agent that shares its key with a live one:
+
+```console
+$ python3 tools/retire_check.py examples/synthetic/scenario-c-shared-credential.json --agent AGT-301 --as-of 2026-12-05
+AGT-301, checked as of 2026-12-05
+
+BLOCKED  Identity IDN-301 is also used by live agent AGT-302
+BLOCKED  Credential CRD-301 is still active and shared
+BLOCKED  Dependency or trigger DEP-301 is not resolved (status: active_blocker)
+BLOCKED  Retirement RTM-301 has status blocked_shared_credential. Set verification_pending when the work is done
+BLOCKED  No independent reviewer has signed off
+UNKNOWN  No evidence is linked to RTM-301 (retirement_ref)
+OK       Owner recorded: OWN-301
+
+NOT READY to close: 5 blocked, 1 unknown
+This checks what you wrote down, not your live systems. It is not proof that access is gone.
+```
+
+For your own agent, point it at the folder with your filled-in templates:
+
+```console
+$ python3 tools/retire_check.py workspace/csv --agent AGT-001
+```
+
+- **One readable file.** Python 3.9 or later, no packages to install, no network access. It only reads your records and changes nothing. Tested on macOS, not yet on Windows.
+- **Missing is not a pass.** Anything blank, out of date or unclear is `UNKNOWN`, and the agent stays open.
+- **Made for CI too.** Exit code 0 means nothing is blocking, 1 means not ready, 2 means the records couldn't be read.
+- **What it can't see.** It doesn't look for schedules, webhooks or keys nobody wrote down, and it doesn't check permissions or open findings.
 
 ## Checklist
 
@@ -26,6 +57,7 @@ Shorter tick-box version: [`checklist/`](checklist/) (Markdown and PDF).
 |---|---|
 | [`checklist/`](checklist/) | Retirement checklist, Markdown and PDF |
 | [`workspace/csv/`](workspace/csv/) | 12 blank templates: agents, owners, identities, credentials, permissions, tools, dependencies, data uses, evidence, findings, reviews, retirements |
+| [`tools/`](tools/) | `retire_check.py`, which checks your filled-in templates for blockers |
 | [`examples/synthetic/`](examples/synthetic/) | 5 scenarios, including a shared credential, a live trigger and stale evidence |
 | [`prompts/`](prompts/) | 5 prompts for inventory and review notes |
 
@@ -36,6 +68,7 @@ Not sure you need this? [Check one retired agent in 2 minutes](https://sundown-k
 1. Pick one agent you have retired, or plan to.
 2. Fill in one row each in `blank-agents.csv`, `blank-identities.csv` and `blank-credentials.csv`. Record vault references, **never secret values**.
 3. Work through the checklist. Shared credentials are the step to do before revoking anything.
+4. Add rows for dependencies, evidence and the retirement itself as you go, then run `retire_check.py` before you mark the agent retired.
 
 ## Background
 
@@ -47,6 +80,6 @@ How do you retire agents today, and what did this checklist miss? Open an issue.
 
 ## Licence and limits
 
-Templates, samples and prompts are MIT. The checklist and written guidance are CC BY 4.0. See [`LICENSE.txt`](LICENSE.txt). This kit is not a certification, audit opinion or legal advice.
+The script, templates, samples and prompts are MIT. The checklist and written guidance are CC BY 4.0. See [`LICENSE.txt`](LICENSE.txt). This kit is not a certification, audit opinion or legal advice.
 
-Made by Swati Sonawane. A paid edition that checks your records for blockers is in preparation: [sundown-kit.vercel.app](https://sundown-kit.vercel.app/?src=github).
+Made by Swati Sonawane. A paid edition that finds agents in your repos, plans retirements in order and writes reports is in preparation: [sundown-kit.vercel.app](https://sundown-kit.vercel.app/?src=github).

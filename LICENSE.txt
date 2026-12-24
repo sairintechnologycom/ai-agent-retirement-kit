@@ -4,8 +4,8 @@ Copyright (c) 2026 Swati Sonawane
 
 The Community Edition is offered under two licenses, by file type:
 
-1. Templates, data and sample files: MIT License
-   Applies to: workspace/csv/*, examples/synthetic/*, prompts/*,
+1. Script, templates, data and sample files: MIT License
+   Applies to: tools/*, workspace/csv/*, examples/synthetic/*, prompts/*,
    release-manifest.json and SHA256SUMS.txt.
 
 2. Written guidance: Creative Commons Attribution 4.0 International (CC BY 4.0)
