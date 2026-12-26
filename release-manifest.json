@@ -1,6 +1,6 @@
 {
   "edition": "community",
-  "release_version": "1.0.0-rc.9",
+  "release_version": "1.0.0-rc.11",
   "license_ref": "MIT (templates, samples) + CC-BY-4.0 (checklist, guidance)",
   "supported_operating_systems": [
     "macOS (tested in Phase 1)",
@@ -21,8 +21,8 @@
     },
     {
       "path": "START-HERE.md",
-      "size_bytes": 823,
-      "sha256": "4e0cae73eb03a092569e127756aeb0e86ad1767d66fd9d0d30ddf8c623da2ea3"
+      "size_bytes": 1177,
+      "sha256": "06be9bdbe093aca4998a200feb1b433e2de3bba7e086cfe15b25aa92bed2d992"
     },
     {
       "path": "SUPPORT.md",
@@ -31,18 +31,18 @@
     },
     {
       "path": "THIRD-PARTY-NOTICES.txt",
-      "size_bytes": 136,
-      "sha256": "c66efc960e389393f58e84e435d7d5cc9adce7267403bc82e18667c74219cecc"
+      "size_bytes": 142,
+      "sha256": "87d672190a2a21be3f77607dc10da077a336b7596be91a564aa3097321f1e4e1"
     },
     {
       "path": "checklist/Sundown-Agent-Retirement-Checklist.md",
-      "size_bytes": 1462,
-      "sha256": "7e36a36ae8f93d534c0ccbb318eb4f998b4f99d1225d8d1ddb019e9620a36ffc"
+      "size_bytes": 1463,
+      "sha256": "16f2a6aba2efcb86b0f035b44c8b38694013589a7f6f55fe2cf96269e4b923dd"
     },
     {
       "path": "checklist/Sundown-Agent-Retirement-Checklist.pdf",
-      "size_bytes": 212580,
-      "sha256": "90a39895c6bbd8f47e662c34862dbe923e929188d0bc6dee03313d07a2d1b59d"
+      "size_bytes": 211975,
+      "sha256": "4a49c2cbd6078c37329f50c0e810bc533f3823494637f317eb2637862e471271"
     },
     {
       "path": "examples/synthetic/README.md",
@@ -81,13 +81,18 @@
     },
     {
       "path": "prompts/selected-prompts.json",
-      "size_bytes": 16580,
-      "sha256": "9958db76a64d09789c44a7281cd7f6a4cfa3b53fceff3ac5944ec271707360bc"
+      "size_bytes": 16581,
+      "sha256": "1dac361459b3809c78be585e3a9393a0a24c6976f8939e0a0b8c1c1cbf41b680"
+    },
+    {
+      "path": "pyproject.toml",
+      "size_bytes": 623,
+      "sha256": "e068548ac83fd900e753a4ae7fd50dbb6c63c5956ae2c6e4cbd3978bc71937b7"
     },
     {
       "path": "tools/retire_check.py",
-      "size_bytes": 15151,
-      "sha256": "1600a0c350191651c2afb28a333c04b984b6c2afc8afc9e008c8fcfa5a185ff1"
+      "size_bytes": 16510,
+      "sha256": "451b393a565371bf6f727b0830f2270b5bd569170df196c87e252c80bf0f0533"
     },
     {
       "path": "workspace/csv/blank-agents.csv",

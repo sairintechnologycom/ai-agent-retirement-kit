@@ -4,6 +4,14 @@
 
 This kit helps you retire an agent in the right order and keep proof that it's gone. It is a checklist, 12 CSV templates, a small script that checks them, 5 prompts and 5 synthetic failure scenarios.
 
+## Try it in one line
+
+```console
+$ uvx --from https://sundown.sairintechnology.com/retire-check.zip retire-check --demo
+```
+
+This checks a made-up agent and shows what blocks closing it. It needs [uv](https://docs.astral.sh/uv/). With pipx, use `pipx run --spec https://sundown.sairintechnology.com/retire-check.zip retire-check --demo`. Leave out `--demo` and add your folder and `--agent AGT-001` to check your own records.
+
 ## Is this agent really ready to close?
 
 [`tools/retire_check.py`](tools/retire_check.py) reads the records you filled in and lists what still blocks the retirement. Try it on a synthetic agent that shares its key with a live one:
@@ -30,7 +38,7 @@ For your own agent, point it at the folder with your filled-in templates:
 $ python3 tools/retire_check.py workspace/csv --agent AGT-001
 ```
 
-- **One readable file.** Python 3.9 or later, no packages to install, no network access. It only reads your records and changes nothing. Tested on macOS, Linux and Windows Server 2025. On Windows, type `py` instead of `python3`.
+- **One readable file.** Python 3.9 or later, no packages to install, no network access. It only reads your records and changes nothing. Tested on macOS, Linux, Windows Server 2025 and Windows 11. On Windows, type `py` instead of `python3`.
 - **Missing is not a pass.** Anything blank, out of date or unclear is `UNKNOWN`, and the agent stays open.
 - **Made for CI too.** Exit code 0 means nothing is blocking, 1 means not ready, 2 means the records couldn't be read.
 - **What it can't see.** It doesn't look for schedules, webhooks or keys nobody wrote down, and it doesn't check permissions or open findings.
@@ -63,7 +71,7 @@ Shorter tick-box version: [`checklist/`](checklist/) (Markdown and PDF).
 
 ## Start here
 
-Not sure you need this? [Check one retired agent in 2 minutes](https://sundown-kit.vercel.app/how-to-retire-an-ai-agent.html?src=github#check). The same page has a worked example with filled-in records and read-only commands for AWS, Google Cloud, Microsoft Graph and Kubernetes.
+Not sure you need this? [Check one retired agent in 2 minutes](https://sundown.sairintechnology.com/how-to-retire-an-ai-agent.html?src=github#check). The same page has a worked example with filled-in records and read-only commands for AWS, Google Cloud, Microsoft Graph and Kubernetes.
 
 1. Pick one agent you have retired, or plan to.
 2. Fill in one row each in `blank-agents.csv`, `blank-identities.csv` and `blank-credentials.csv`. Record vault references, **never secret values**.
@@ -82,4 +90,4 @@ How do you retire agents today, and what did this checklist miss? Open an issue.
 
 The script, templates, samples and prompts are MIT. The checklist and written guidance are CC BY 4.0. See [`LICENSE.txt`](LICENSE.txt). This kit is not a certification, audit opinion or legal advice.
 
-Made by Swati Sonawane. A paid edition that finds agents in your repos, plans retirements in order and writes reports is in preparation: [sundown-kit.vercel.app](https://sundown-kit.vercel.app/?src=github).
+Made by Swati Sonawane. A paid edition that finds agents in your repos, plans retirements in order and writes reports is in preparation: [sundown.sairintechnology.com](https://sundown.sairintechnology.com/?src=github).

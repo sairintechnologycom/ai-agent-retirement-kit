@@ -1,6 +1,6 @@
 # Sundown Free AI Agent Retirement Checklist
 
-**Edition:** Community (Free) · **Version:** `1.0.0-rc.9`
+**Edition:** Community (Free) · **Version:** `1.0.0-rc.11`
 
 Use this checklist before decommissioning any AI agent or non-human service identity.
 

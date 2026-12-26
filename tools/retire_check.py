@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check whether your records say an AI agent is ready to be closed as retired.
 
+    python3 retire_check.py --demo
     python3 retire_check.py FOLDER --agent AGT-301
 
 FOLDER holds your filled-in kit templates (agents.csv or blank-agents.csv, and so on).
@@ -37,6 +38,26 @@ TABLES = {
 }
 MAX_BYTES = 5_000_000
 READY_STATUSES = ("verification_pending", "closed_verified")
+
+# A made-up agent whose key is shared with a live one, for --demo.
+DEMO = {
+    "agents": [
+        {"agent_id": "AGT-1", "owner_ref": "OWN-1", "lifecycle": "Retiring"},
+        {"agent_id": "AGT-2", "owner_ref": "OWN-2", "lifecycle": "Approved/Active"},
+    ],
+    "identities": [{"identity_id": "IDN-1", "agent_refs": "AGT-1;AGT-2", "enabled": "true"}],
+    "credentials": [
+        {
+            "credential_id": "CRD-1",
+            "identity_ref": "IDN-1",
+            "sharing_status": "shared",
+            "state": "active",
+        }
+    ],
+    "dependencies": [{"dependency_id": "DEP-1", "agent_id": "AGT-1", "status": "active_trigger"}],
+    "retirements": [],
+    "evidence": [],
+}
 
 
 class InputError(Exception):
@@ -321,24 +342,34 @@ def main():
         description="Check whether your records say an AI agent is ready to be closed as retired.",
         epilog="Exit codes: 0 nothing blocking, 1 not ready, 2 the input could not be read.",
     )
-    parser.add_argument("source", type=Path, help="folder of filled-in templates, or a JSON file")
-    parser.add_argument("--agent", required=True, help="agent ID, for example AGT-301")
+    parser.add_argument(
+        "source", type=Path, nargs="?", help="folder of filled-in templates, or a JSON file"
+    )
+    parser.add_argument("--agent", help="agent ID, for example AGT-301")
+    parser.add_argument("--demo", action="store_true", help="check a made-up agent, with no files")
     parser.add_argument(
         "--as-of", help="check as of this UTC date, for example 2026-12-05 (default: now)"
     )
     args = parser.parse_args()
+    if args.demo and (args.source or args.agent):
+        parser.error("--demo doesn't take a folder or an agent")
+    if not args.demo and not (args.source and args.agent):
+        parser.error("give a folder or JSON file and --agent, or try --demo")
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(errors="backslashreplace")  # some terminals can't print every letter
     now = parse_time(args.as_of) if args.as_of else datetime.now(timezone.utc)  # noqa: UP017
     try:
         if now is None:
             raise InputError("--as-of needs a date like 2026-12-05.")
-        results = check(load(args.source), args.agent, now)
+        agent = "AGT-1" if args.demo else args.agent
+        results = check(DEMO if args.demo else load(args.source), agent, now)
     except InputError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 
-    print(f"{show(args.agent.strip())}, checked as of {now.date()}\n")
+    if args.demo:
+        print("This is a made-up agent. Its key is shared with another agent that is still live.\n")
+    print(f"{show(agent.strip())}, checked as of {now.date()}\n")
     for label in ("BLOCKED", "UNKNOWN", "OK", "NOTE"):
         for found, message in results:
             if found == label:
@@ -355,5 +386,10 @@ def main():
     return 1 if blocked or unknown else 0
 
 
-if __name__ == "__main__":
+def run():
+    """Entry point when installed with uv, pipx or pip."""
     sys.exit(main())
+
+
+if __name__ == "__main__":
+    run()

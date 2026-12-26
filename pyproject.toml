@@ -1,0 +1,19 @@
+# Lets uv, pipx and pip install the free checker from this folder. You don't need it to run
+# tools/retire_check.py directly.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sundown-retire-check"
+version = "1.0.0rc11"
+description = "Check whether your records say an AI agent is ready to be closed as retired"
+readme = "START-HERE.md"
+requires-python = ">=3.9"
+license = "MIT"
+urls = { Homepage = "https://sundown.sairintechnology.com/" }
+scripts = { retire-check = "retire_check:run" }
+
+[tool.setuptools]
+package-dir = { "" = "tools" }
+py-modules = ["retire_check"]
