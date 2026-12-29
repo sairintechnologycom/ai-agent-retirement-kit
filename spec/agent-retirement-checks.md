@@ -48,7 +48,7 @@ Each case also lists `must_report`, the checks a good tool names.
 
 If your tool says `NOTHING_BLOCKING` where the case expects `NOT_READY`, it would let someone close an agent that still has access. If it blocks the `finished` case, people will learn to ignore it.
 
-These cases found two faults in our own paid tool. It passed `no-login-recorded` and `login-unlinked-but-on`. Both were fixed in `1.0.0-rc.12`.
+Our own paid tool failed two of them, `no-login-recorded` and `login-unlinked-but-on`, until we fixed it in `1.0.0-rc.12`.
 
 The free checker in this kit, `tools/retire_check.py`, passes all 20.
 

@@ -62,7 +62,7 @@ Already have a script, an agent or a product that closes retirements? Test it on
 $ python3 spec/run_cases.py -- your-command {file} --agent {agent} --as-of {as_of}
 ```
 
-These cases found two faults in our own paid tool, both now fixed. This is an open proposal: no standards body has reviewed it.
+Our own paid tool failed two of them until we fixed it. This is an open proposal: no standards body has reviewed it.
 
 ## Checklist
 
