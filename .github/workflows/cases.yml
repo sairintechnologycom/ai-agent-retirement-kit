@@ -14,9 +14,6 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.10", "3.14"]
-        include:
-          - os: ubuntu-latest
-            python: "3.9"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -32,3 +29,11 @@ jobs:
           python tools/retire_check.py --template AGT-001 > my-agent.json
           code=0; python tools/retire_check.py my-agent.json --agent AGT-001 || code=$?
           test "$code" = 1
+
+  oldest-python:
+    runs-on: ubuntu-latest
+    container: python:3.9-slim
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the free checker on the 20 cases
+        run: python spec/run_cases.py -- python tools/retire_check.py {file} --agent {agent} --as-of {as_of}
