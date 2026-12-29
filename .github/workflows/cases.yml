@@ -1,0 +1,34 @@
+name: Test cases
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cases:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.14"]
+        include:
+          - os: ubuntu-latest
+            python: "3.9"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the free checker on the 20 cases
+        shell: bash
+        run: python spec/run_cases.py -- python tools/retire_check.py {file} --agent {agent} --as-of {as_of}
+      - name: Fill-in template can be checked
+        shell: bash
+        run: |
+          python tools/retire_check.py --template AGT-001 > my-agent.json
+          code=0; python tools/retire_check.py my-agent.json --agent AGT-001 || code=$?
+          test "$code" = 1

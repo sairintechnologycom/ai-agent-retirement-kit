@@ -1,0 +1,4227 @@
+{
+ "spec": "agent-retirement-checks/1.0",
+ "agent": "AGT-1",
+ "as_of": "2026-12-05",
+ "note": "Made-up data. Every case is the 'finished' case with one thing changed.",
+ "cases": [
+  {
+   "id": "finished",
+   "why": "Everything is off, proven and signed off. The live agent keeps its own login.",
+   "expected": "NOTHING_BLOCKING",
+   "must_report": [],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "no-owner",
+   "why": "Nobody is accountable.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-01"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": null,
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "no-login-recorded",
+   "why": "No login is listed, so nobody can say what to switch off.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-02"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1 deployment removed",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "login-unlinked-but-on",
+   "why": "A login was unlinked from the agent and is still on.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-02"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-9",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-9",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": []
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1",
+       "Unlinked IDN-9"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "login-shared-with-live-agent",
+   "why": "Switching off this login would stop a live agent.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-03"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1",
+       "AGT-2"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "key-marked-shared",
+   "why": "The key is revoked, but nobody confirmed who else used it.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-03"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "shared",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "login-still-on",
+   "why": "The agent is gone but its login works.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-04"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "login-status-unknown",
+   "why": "Nobody checked whether the login is off.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-04"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": null,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "key-still-active",
+   "why": "The login is off but its key was never revoked.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-05"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "schedule-still-on",
+   "why": "A schedule can still start the agent.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-06"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "active_trigger"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "data-undecided",
+   "why": "Nobody decided what happens to the logs.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-07"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Pending",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "no-retirement-record",
+   "why": "The agent was deleted with no record of it.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-08"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "work-unfinished",
+   "why": "The retirement is still in progress.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-08"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "in_progress",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "no-sign-off",
+   "why": "Nobody reviewed the work.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-09"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": null
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "owner-signed-off",
+   "why": "The owner approved their own work.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-09"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-1",
+      "sign_off": "OWN-1 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "no-proof",
+   "why": "The records say it is off, but nobody kept proof.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-10"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": []
+   }
+  },
+  {
+   "id": "check-failed",
+   "why": "Someone checked, and the login still worked.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-10"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "FAIL",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "proof-out-of-date",
+   "why": "The proof passed once, but it has expired.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-10"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2026-12-04T10:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "proof-from-the-future",
+   "why": "The proof is dated after the check.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-10"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-06T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled, CRD-1 revoked",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "proof-misses-the-key",
+   "why": "The proof covers the login and says nothing about the key.",
+   "expected": "NOT_READY",
+   "must_report": [
+    "ARC-11"
+   ],
+   "records": {
+    "schema_version": "1.0.0",
+    "owners": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-1",
+      "role": "Support Engineering",
+      "contact_ref": "own-1@synthetic.example.invalid",
+      "team": "Support Engineering",
+      "backup_owner": null
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "owner_id": "OWN-2",
+      "role": "Security",
+      "contact_ref": "own-2@synthetic.example.invalid",
+      "team": "Security",
+      "backup_owner": null
+     }
+    ],
+    "agents": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-1",
+      "name": "Support bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-1",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Verification Pending",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "agent_id": "AGT-2",
+      "name": "Refunds bot",
+      "owner_ref": "OWN-1",
+      "sponsor_ref": "OWN-1",
+      "business_purpose": "Made-up agent for a test case.",
+      "environment": "production",
+      "deployment_ref": "k8s://synthetic/agt-2",
+      "model_provider": "synthetic-llm-gateway",
+      "framework": "langgraph",
+      "lifecycle": "Approved/Active",
+      "risk": "medium",
+      "last_review": "2026-09-01T09:00:00Z",
+      "next_review": "2027-03-01T09:00:00Z",
+      "confirmation_status": "confirmed"
+     }
+    ],
+    "identities": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-1",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-1",
+      "identity_type": "service_principal",
+      "enabled": false,
+      "agent_refs": [
+       "AGT-1"
+      ]
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "identity_id": "IDN-2",
+      "provider": "synthetic-idp",
+      "principal_ref": "sp-idn-2",
+      "identity_type": "service_principal",
+      "enabled": true,
+      "agent_refs": [
+       "AGT-2"
+      ]
+     }
+    ],
+    "credentials": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-1",
+      "identity_ref": "IDN-1",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-1",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "revoked"
+     },
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "credential_id": "CRD-2",
+      "identity_ref": "IDN-2",
+      "credential_type": "api_key",
+      "vault_ref": "vault://synthetic/crd-2",
+      "sharing_status": "dedicated",
+      "rotation_status": "current",
+      "state": "active"
+     }
+    ],
+    "dependencies": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-09-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "dependency_id": "DEP-1",
+      "agent_id": "AGT-1",
+      "linked_workload": "nightly-schedule",
+      "direction": "upstream",
+      "criticality": "medium",
+      "owner_ref": "OWN-1",
+      "status": "resolved"
+     }
+    ],
+    "retirements": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-11-28T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "retirement_id": "RTM-1",
+      "agent_id": "AGT-1",
+      "change_ref": "CHG-1",
+      "status": "verification_pending",
+      "dependency_plan": "Moved AGT-2 off the shared login to IDN-2 first.",
+      "actions": [
+       "Stopped DEP-1",
+       "Revoked CRD-1",
+       "Disabled IDN-1"
+      ],
+      "retention_decision": "Delete chat logs after 90 days.",
+      "verifier": "OWN-2",
+      "sign_off": "OWN-2 signed 2026-12-04"
+     }
+    ],
+    "evidence": [
+     {
+      "schema_version": "1.0.0",
+      "created_at": "2026-12-04T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "source_refs": [
+       "synthetic:retirement-cases"
+      ],
+      "evidence_id": "EVD-1",
+      "method": "imported_observation",
+      "source": "synthetic-idp-export-2026-12-04.json",
+      "observed_at": "2026-12-04T09:00:00Z",
+      "fresh_until": "2027-03-04T09:00:00Z",
+      "scope": "AGT-1: IDN-1 disabled",
+      "outcome": "PASS",
+      "rationale_for_na": null,
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "reference": "evidence://synthetic/evd-1",
+      "retirement_ref": "RTM-1",
+      "verifier": "OWN-2",
+      "limitations": "Synthetic identity provider export only."
+     }
+    ]
+   }
+  }
+ ]
+}

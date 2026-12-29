@@ -1,6 +1,6 @@
 {
   "edition": "community",
-  "release_version": "1.0.0-rc.11",
+  "release_version": "1.0.0-rc.12",
   "license_ref": "MIT (templates, samples) + CC-BY-4.0 (checklist, guidance)",
   "supported_operating_systems": [
     "macOS (tested in Phase 1)",
@@ -11,18 +11,18 @@
   "included_assets": [
     {
       "path": "COVERAGE.md",
-      "size_bytes": 325,
-      "sha256": "b330483f5587c2c31b5111e962722f346ecf6e14c1d8a8417b2dc9ce8d4303a5"
+      "size_bytes": 378,
+      "sha256": "0604c49c426e4af1bed2dbe766a8ffa79af90015496a0bc5267ba0b535bf1d99"
     },
     {
       "path": "LICENSE.txt",
-      "size_bytes": 2202,
-      "sha256": "79383d8f41dab09017a66eab4d5dfb6d8fa59c3697b5cc0ca1f27329bf525351"
+      "size_bytes": 2259,
+      "sha256": "39d95d13135eabebe37ca1069c7f30f84155d2137e5b87ffe0339aa0ada59ad3"
     },
     {
       "path": "START-HERE.md",
-      "size_bytes": 1177,
-      "sha256": "06be9bdbe093aca4998a200feb1b433e2de3bba7e086cfe15b25aa92bed2d992"
+      "size_bytes": 1479,
+      "sha256": "54bd60c2976f983ec4e1604b2f0fba79b190f6e30151129259bcb63bce9d2809"
     },
     {
       "path": "SUPPORT.md",
@@ -37,12 +37,12 @@
     {
       "path": "checklist/Sundown-Agent-Retirement-Checklist.md",
       "size_bytes": 1463,
-      "sha256": "16f2a6aba2efcb86b0f035b44c8b38694013589a7f6f55fe2cf96269e4b923dd"
+      "sha256": "2dc4de6c5353d893a252ff62fd3995dfb057dd38d2b6a7a96c7ca9c7d08f6fcb"
     },
     {
       "path": "checklist/Sundown-Agent-Retirement-Checklist.pdf",
-      "size_bytes": 211975,
-      "sha256": "4a49c2cbd6078c37329f50c0e810bc533f3823494637f317eb2637862e471271"
+      "size_bytes": 212982,
+      "sha256": "e0d3766c51a4f39adea59206ab94862faa3487ed669c3f161b6f1b74c8376e44"
     },
     {
       "path": "examples/synthetic/README.md",
@@ -82,17 +82,32 @@
     {
       "path": "prompts/selected-prompts.json",
       "size_bytes": 16581,
-      "sha256": "1dac361459b3809c78be585e3a9393a0a24c6976f8939e0a0b8c1c1cbf41b680"
+      "sha256": "69f1ca2ad6d388969f4c8832ef04f9911079411439420912ce6e7f2ccd6feffd"
     },
     {
       "path": "pyproject.toml",
       "size_bytes": 623,
-      "sha256": "e068548ac83fd900e753a4ae7fd50dbb6c63c5956ae2c6e4cbd3978bc71937b7"
+      "sha256": "c3bc1d0d71c9c111c9391aa13c25aca9e2675e2fe717968eb7053fb020f98b65"
+    },
+    {
+      "path": "spec/agent-retirement-checks.md",
+      "size_bytes": 4547,
+      "sha256": "0d1d0f85a0058443c293ae89984ca7044eefbaeafb8f343c3eae18a76754a46b"
+    },
+    {
+      "path": "spec/retirement-cases.json",
+      "size_bytes": 122305,
+      "sha256": "78a8026e1e97a9476e4cbdcb888f38c354e3d232593b3d06a0a68c32e9e884d5"
+    },
+    {
+      "path": "spec/run_cases.py",
+      "size_bytes": 2325,
+      "sha256": "e2185a7342a6068867a95e2b07545c2b81eb58b72cd97939b44e122867076d51"
     },
     {
       "path": "tools/retire_check.py",
-      "size_bytes": 16510,
-      "sha256": "451b393a565371bf6f727b0830f2270b5bd569170df196c87e252c80bf0f0533"
+      "size_bytes": 19981,
+      "sha256": "23d9c15a103154e4cd176de83592754a2501fd3e5382f2c9a60f26793518d024"
     },
     {
       "path": "workspace/csv/blank-agents.csv",

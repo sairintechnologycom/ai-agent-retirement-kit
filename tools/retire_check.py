@@ -2,10 +2,13 @@
 """Check whether your records say an AI agent is ready to be closed as retired.
 
     python3 retire_check.py --demo
+    python3 retire_check.py --template AGT-301 > my-agent.json
+    python3 retire_check.py my-agent.json --agent AGT-301
     python3 retire_check.py FOLDER --agent AGT-301
 
-FOLDER holds your filled-in kit templates (agents.csv or blank-agents.csv, and so on).
-A single JSON file with the same tables works too, such as the synthetic scenarios.
+--template prints blank records to fill in and check. FOLDER holds your filled-in kit
+templates (agents.csv or blank-agents.csv, and so on). Each result names the check it comes
+from, ARC-01 to ARC-11. --json prints the result for other tools.
 
 It only reads those files. It uses no network, changes nothing and needs no packages.
 It cannot see your real systems: it checks what you wrote down, and anything missing,
@@ -37,9 +40,23 @@ TABLES = {
     "evidence": "evidence_id",
 }
 MAX_BYTES = 5_000_000
+SPEC = "agent-retirement-checks/1.0"
+# The check a missing table leaves unanswered.
+MISSING = {
+    "identities": 2,
+    "credentials": 5,
+    "dependencies": 6,
+    "retirements": 8,
+    "evidence": 10,
+}
+LIMIT = (
+    "This checks what you wrote down, not your live systems. It is not proof that access is gone."
+)
 READY_STATUSES = ("verification_pending", "closed_verified")
+OFF = ("false", "no", "0")
+DEAD = ("revoked", "disabled")
 
-# A made-up agent whose key is shared with a live one, for --demo.
+# For --demo: an agent whose key is shared with a live one.
 DEMO = {
     "agents": [
         {"agent_id": "AGT-1", "owner_ref": "OWN-1", "lifecycle": "Retiring"},
@@ -47,16 +64,24 @@ DEMO = {
     ],
     "identities": [{"identity_id": "IDN-1", "agent_refs": "AGT-1;AGT-2", "enabled": "true"}],
     "credentials": [
-        {
-            "credential_id": "CRD-1",
-            "identity_ref": "IDN-1",
-            "sharing_status": "shared",
-            "state": "active",
-        }
+        dict(credential_id="CRD-1", identity_ref="IDN-1", sharing_status="shared", state="active")
     ],
     "dependencies": [{"dependency_id": "DEP-1", "agent_id": "AGT-1", "status": "active_trigger"}],
     "retirements": [],
     "evidence": [],
+}
+
+
+# One row per table for --template: the columns the checks read, "@" being the agent's ID.
+TEMPLATE = {
+    "agents": "agent_id=@|owner_ref=|lifecycle=Retiring",
+    "identities": "identity_id=IDN-1|agent_refs=@|enabled=",
+    "credentials": "credential_id=CRD-1|identity_ref=IDN-1|sharing_status=|state=",
+    "dependencies": "dependency_id=DEP-1|agent_id=@|status=",
+    "retirements": "retirement_id=RTM-1|agent_id=@|status=in_progress|retention_decision="
+    "|verifier=|sign_off=",
+    "evidence": "evidence_id=EVD-1|retirement_ref=RTM-1|outcome=UNKNOWN|observed_at="
+    "|fresh_until=|scope=IDN-1, CRD-1",
 }
 
 
@@ -71,7 +96,9 @@ def read_text(path):
     try:
         if path.stat().st_size > MAX_BYTES:
             raise InputError(f"{path.name} is larger than 5 MB.")
-        return path.read_text(encoding="utf-8-sig")
+        raw = path.read_bytes()
+        # Windows PowerShell 5.1 writes UTF-16 when you save output with ">".
+        return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
     except OSError as exc:
         raise InputError(f"Can't read {path.name}: {exc.strerror}.") from None
     except UnicodeDecodeError:
@@ -147,6 +174,11 @@ def split_refs(row, column):
     return [str(part).strip() for part in parts if str(part).strip()]
 
 
+def names_id(words, item):
+    """Whether the text names this whole ID, so IDN-1 doesn't match IDN-10."""
+    return bool(item and re.search(rf"(?<![\w-]){re.escape(item)}(?![\w-])", words))
+
+
 def parse_time(value, end_of_day=False):
     """Read an ISO date or time as UTC. Returns None if it isn't one."""
     try:
@@ -164,11 +196,11 @@ def parse_time(value, end_of_day=False):
 
 
 def check(data, agent_id, now):
-    """Return a list of (label, message). Labels: BLOCKED, UNKNOWN, OK, NOTE."""
+    """Return a list of (label, check, message). Labels: BLOCKED, UNKNOWN, OK, NOTE."""
     results = []
 
-    def add(label, message):
-        results.append((label, message))
+    def add(label, number, message):
+        results.append((label, f"ARC-{number:02}", message))
 
     wanted = agent_id.strip().casefold()
     agents = [a for a in data["agents"] or [] if key(a, "agent_id") == wanted]
@@ -180,12 +212,12 @@ def check(data, agent_id, now):
     owner = key(agent, "owner_ref")
     for table, rows in data.items():
         if rows is None:
-            add("UNKNOWN", f"No {table} file or table, so that part wasn't checked")
+            add("UNKNOWN", MISSING[table], f"No {table} file or table, so that part wasn't checked")
 
     if owner:
-        add("OK", f"Owner recorded: {show(text(agent, 'owner_ref'))}")
+        add("OK", 1, f"Owner recorded: {show(text(agent, 'owner_ref'))}")
     else:
-        add("BLOCKED", "No accountable owner is recorded")
+        add("BLOCKED", 1, "No accountable owner is recorded")
 
     # 1. The agent's identities: not shared with anyone, and switched off
     needs_evidence = []
@@ -193,30 +225,34 @@ def check(data, agent_id, now):
     identities = data["identities"] or []
     mine = [i for i in identities if wanted in [r.casefold() for r in split_refs(i, "agent_refs")]]
     if not mine and data["identities"] is not None:
-        add("UNKNOWN", "No identity lists this agent in agent_refs, so its access can't be traced")
+        add(
+            "UNKNOWN",
+            2,
+            "No identity lists this agent in agent_refs, so its access can't be traced",
+        )
+    if mine:
+        names = ", ".join(text(i, "identity_id") for i in mine)
+        add("OK", 2, f"Identities recorded: {show(names)}")
     for identity in mine:
         name = f"Identity {show(text(identity, 'identity_id'))}"
         others = [r for r in split_refs(identity, "agent_refs") if r.casefold() != wanted]
         enabled = key(identity, "enabled")
         for other in others:
             state = lifecycles.get(other.casefold())
-            kind = (
-                "an unlisted agent,"
-                if state is None
-                else "retired agent"
-                if state == "sundowned"
-                else "live agent"
+            kind = {None: "an unlisted agent,", "sundowned": "retired agent"}.get(
+                state, "live agent"
             )
-            add("BLOCKED", f"{name} is also used by {kind} {show(other)}")
+            add("BLOCKED", 3, f"{name} is also used by {kind} {show(other)}")
         if others:
             continue
+        add("OK", 3, f"{name} is used by no other agent in these records")
         if enabled in ("true", "yes", "1"):
-            add("BLOCKED", f"{name} is still enabled")
-        elif enabled in ("false", "no", "0"):
-            add("OK", f"{name} is recorded as disabled")
+            add("BLOCKED", 4, f"{name} is still enabled")
+        elif enabled in OFF:
+            add("OK", 4, f"{name} is recorded as disabled")
             needs_evidence.append(("Identity", text(identity, "identity_id")))
         else:
-            add("UNKNOWN", f"{name}: 'enabled' is {show(enabled)}. Use true or false")
+            add("UNKNOWN", 4, f"{name}: 'enabled' is {show(enabled)}. Use true or false")
 
     # 2. The credentials on those identities: not shared, and revoked
     my_ids = {key(i, "identity_id") for i in mine}
@@ -224,12 +260,13 @@ def check(data, agent_id, now):
     credentials = data["credentials"] or []
     owned = [c for c in credentials if key(c, "identity_ref") in my_ids]
     if not owned and data["credentials"] is not None:
-        add("NOTE", "No credentials are recorded for this agent. If it ever had one, add it")
+        add("NOTE", 5, "No credentials are recorded for this agent. If it ever had one, add it")
     for credential in credentials:
         if key(credential, "identity_ref") not in known_ids:
             name = show(text(credential, "credential_id"))
             add(
                 "UNKNOWN",
+                2,
                 f"Credential {name} points to an identity that isn't listed, so it may be this agent's",
             )
     for credential in owned:
@@ -238,19 +275,21 @@ def check(data, agent_id, now):
         if state == "active":
             add(
                 "BLOCKED",
+                5,
                 f"{name} is still active" + (" and shared" if sharing == "shared" else ""),
             )
         elif sharing == "shared":
             add(
                 "BLOCKED",
+                3,
                 f"{name} is marked shared. Confirm who else used it, then update the record",
             )
-        elif state not in ("revoked", "disabled"):
-            add("UNKNOWN", f"{name}: state is {show(state)}. Use revoked, disabled or active")
+        elif state not in DEAD:
+            add("UNKNOWN", 5, f"{name}: state is {show(state)}. Use revoked, disabled or active")
         elif sharing != "dedicated":
-            add("UNKNOWN", f"{name}: sharing_status is {show(sharing)}. Use dedicated or shared")
+            add("UNKNOWN", 3, f"{name}: sharing_status is {show(sharing)}. Use dedicated or shared")
         else:
-            add("OK", f"{name} is recorded as {state}")
+            add("OK", 5, f"{name} is recorded as {state}")
             needs_evidence.append(("Credential", text(credential, "credential_id")))
 
     # 3. Dependencies and triggers: all resolved
@@ -258,23 +297,25 @@ def check(data, agent_id, now):
     if not dependencies and data["dependencies"] is not None:
         add(
             "NOTE",
+            6,
             "No dependencies or triggers are recorded. Check schedules, webhooks and queues yourself",
         )
     for dependency in dependencies:
         name = f"Dependency or trigger {show(text(dependency, 'dependency_id'))}"
         status = key(dependency, "status")
         if status == "resolved":
-            add("OK", f"{name} is resolved")
+            add("OK", 6, f"{name} is resolved")
         elif status:
-            add("BLOCKED", f"{name} is not resolved (status: {show(status)})")
+            add("BLOCKED", 6, f"{name} is not resolved (status: {show(status)})")
         else:
-            add("UNKNOWN", f"{name} has no status")
+            add("UNKNOWN", 6, f"{name} has no status")
 
     # 4. The retirement record: finished, data decided, signed off by someone else
     retirements = [r for r in data["retirements"] or [] if key(r, "agent_id") == wanted]
     if data["retirements"] is not None and len(retirements) != 1:
         add(
             "BLOCKED",
+            8,
             "No retirement record"
             if not retirements
             else "More than one retirement record. Keep one",
@@ -287,70 +328,94 @@ def check(data, agent_id, now):
     if status not in READY_STATUSES:
         add(
             "BLOCKED",
+            8,
             f"Retirement {record} has status {show(status)}. Set verification_pending when the work is done",
         )
+    else:
+        add("OK", 8, f"Retirement {record} has status {show(status)}")
     retention = key(retirement, "retention_decision")
     if not retention or "pending" in retention:
-        add("BLOCKED", "What happens to the agent's data hasn't been decided (retention_decision)")
+        add(
+            "BLOCKED",
+            7,
+            "What happens to the agent's data hasn't been decided (retention_decision)",
+        )
+    else:
+        add("OK", 7, "What happens to the agent's data has been decided")
     verifier, sign_off = key(retirement, "verifier"), key(retirement, "sign_off")
     if not verifier or not sign_off:
-        add("BLOCKED", "No independent reviewer has signed off")
+        add("BLOCKED", 9, "No independent reviewer has signed off")
     elif verifier == owner:
-        add("BLOCKED", "The reviewer is the agent's owner. Someone else has to sign off")
+        add("BLOCKED", 9, "The reviewer is the agent's owner. Someone else has to sign off")
     elif sign_off.split()[0] != verifier:
-        add("UNKNOWN", "The sign-off doesn't start with the reviewer named in 'verifier'")
+        add("UNKNOWN", 9, "The sign-off doesn't start with the reviewer named in 'verifier'")
     else:
-        add("OK", f"Signed off by {show(text(retirement, 'verifier'))}")
+        add("OK", 9, f"Signed off by {show(text(retirement, 'verifier'))}")
 
     # 5. Evidence for this retirement: passing, in date, and naming what was switched off
-    linked = [
-        e
-        for e in data["evidence"] or []
-        if key(e, "retirement_ref") == key(retirement, "retirement_id")
-    ]
+    rtm = key(retirement, "retirement_id")
+    linked = [e for e in data["evidence"] or [] if key(e, "retirement_ref") == rtm]
     good_scopes = []
+    # A login unlinked from the agent drops out of the checks above, but may still work.
+    named = " ".join(
+        [text(retirement, "actions"), text(retirement, "dependency_plan")]
+        + [text(e, "scope") for e in linked]
+    ).casefold()
+    for identity in identities:
+        idn = key(identity, "identity_id")
+        keys = [c for c in credentials if key(c, "identity_ref") == idn]
+        live = key(identity, "enabled") not in OFF or any(key(c, "state") not in DEAD for c in keys)
+        refs = [idn, *(key(c, "credential_id") for c in keys)]
+        unlinked = not split_refs(identity, "agent_refs")
+        if live and unlinked and any(names_id(named, ref) for ref in refs):
+            name = show(text(identity, "identity_id"))
+            add("BLOCKED", 2, f"Identity {name} was unlinked but may still work")
     for evidence in linked:
         name = f"Evidence {show(text(evidence, 'evidence_id'))}"
         outcome = key(evidence, "outcome")
         observed = parse_time(text(evidence, "observed_at"))
         expires = parse_time(text(evidence, "fresh_until"), end_of_day=True)
         if outcome == "fail":
-            add("BLOCKED", f"{name} recorded a failed check")
+            add("BLOCKED", 10, f"{name} recorded a failed check")
         elif outcome != "pass":
-            add("UNKNOWN", f"{name} has outcome {show(outcome)}, which is not a pass")
+            add("UNKNOWN", 10, f"{name} has outcome {show(outcome)}, which is not a pass")
         elif observed is None or expires is None:
-            add("UNKNOWN", f"{name} needs observed_at and fresh_until dates like 2026-12-04")
+            add("UNKNOWN", 10, f"{name} needs observed_at and fresh_until dates like 2026-12-04")
         elif observed > now:
-            add("UNKNOWN", f"{name} is dated in the future")
+            add("UNKNOWN", 10, f"{name} is dated in the future")
         elif expires < now:
-            add("UNKNOWN", f"{name} went out of date on {expires.date()}. Check again")
+            add("UNKNOWN", 10, f"{name} went out of date on {expires.date()}. Check again")
         else:
-            add("OK", f"{name} passed and is in date until {expires.date()}")
+            add("OK", 10, f"{name} passed and is in date until {expires.date()}")
             good_scopes.append(key(evidence, "scope"))
     if not linked and data["evidence"] is not None:
-        add("UNKNOWN", f"No evidence is linked to {record} (retirement_ref)")
+        add("UNKNOWN", 10, f"No evidence is linked to {record} (retirement_ref)")
     elif good_scopes:
         for kind, item in needs_evidence:
-            whole_id = rf"(?<![\w-]){re.escape(item.casefold())}(?![\w-])"
-            if not item or not any(re.search(whole_id, scope) for scope in good_scopes):
-                add("UNKNOWN", f"No passing evidence names {kind} {show(item)} in its scope")
+            if any(names_id(scope, item.casefold()) for scope in good_scopes):
+                add("OK", 11, f"Passing evidence names {kind} {show(item)}")
+            else:
+                add("UNKNOWN", 11, f"No passing evidence names {kind} {show(item)} in its scope")
     return results
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Check whether your records say an AI agent is ready to be closed as retired.",
-        epilog="Exit codes: 0 nothing blocking, 1 not ready, 2 the input could not be read.",
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument(
-        "source", type=Path, nargs="?", help="folder of filled-in templates, or a JSON file"
-    )
-    parser.add_argument("--agent", help="agent ID, for example AGT-301")
-    parser.add_argument("--demo", action="store_true", help="check a made-up agent, with no files")
+    parser.add_argument("source", type=Path, nargs="?", help="folder or JSON file of records")
+    parser.add_argument("--agent", help="agent ID")
+    parser.add_argument("--json", action="store_true", help="print the result as JSON")
+    parser.add_argument("--template", metavar="AGENT", help="print blank records for this agent")
+    parser.add_argument("--demo", action="store_true", help="check a made-up agent")
     parser.add_argument(
         "--as-of", help="check as of this UTC date, for example 2026-12-05 (default: now)"
     )
     args = parser.parse_args()
+    if args.template is not None:
+        blank = {t: [dict(c.split("=") for c in row.split("|"))] for t, row in TEMPLATE.items()}
+        print(json.dumps(blank, indent=2).replace('"@"', json.dumps(args.template)))
+        return 0
     if args.demo and (args.source or args.agent):
         parser.error("--demo doesn't take a folder or an agent")
     if not args.demo and not (args.source and args.agent):
@@ -367,22 +432,27 @@ def main():
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 
+    blocked = sum(label == "BLOCKED" for label, _, _ in results)
+    unknown = sum(label == "UNKNOWN" for label, _, _ in results)
+    if args.json:
+        rows = [{"check": arc, "label": label, "message": m} for label, arc, m in results]
+        verdict = "NOT_READY" if blocked or unknown else "NOTHING_BLOCKING"
+        document = {"spec": SPEC, "agent": show(agent.strip()), "as_of": now.isoformat()}
+        document.update(verdict=verdict, results=rows, limits=LIMIT)
+        print(json.dumps(document, indent=2))
+        return 1 if blocked or unknown else 0
     if args.demo:
         print("This is a made-up agent. Its key is shared with another agent that is still live.\n")
     print(f"{show(agent.strip())}, checked as of {now.date()}\n")
     for label in ("BLOCKED", "UNKNOWN", "OK", "NOTE"):
-        for found, message in results:
+        for found, arc, message in results:
             if found == label:
-                print(f"{label:<9}{message}")
-    blocked = sum(label == "BLOCKED" for label, _ in results)
-    unknown = sum(label == "UNKNOWN" for label, _ in results)
+                print(f"{label:<9}{message} [{arc}]")
     if blocked or unknown:
         print(f"\nNOT READY to close: {blocked} blocked, {unknown} unknown")
     else:
         print("\nNOTHING BLOCKING in these records")
-    print(
-        "This checks what you wrote down, not your live systems. It is not proof that access is gone."
-    )
+    print(LIMIT)
     return 1 if blocked or unknown else 0
 
 

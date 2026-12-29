@@ -6,11 +6,11 @@ The Community Edition is offered under two licenses, by file type:
 
 1. Script, templates, data and sample files: MIT License
    Applies to: tools/*, workspace/csv/*, examples/synthetic/*, prompts/*,
-   release-manifest.json and SHA256SUMS.txt.
+   spec/*.json, spec/*.py, release-manifest.json and SHA256SUMS.txt.
 
 2. Written guidance: Creative Commons Attribution 4.0 International (CC BY 4.0)
-   Applies to: checklist/* (PDF and Markdown), START-HERE.md, COVERAGE.md,
-   SUPPORT.md and THIRD-PARTY-NOTICES.txt.
+   Applies to: checklist/* (PDF and Markdown), spec/agent-retirement-checks.md,
+   START-HERE.md, COVERAGE.md, SUPPORT.md and THIRD-PARTY-NOTICES.txt.
    Full text: https://creativecommons.org/licenses/by/4.0/legalcode
    Attribution: "Sundown Agent Retirement Checklist by Swati Sonawane,
    licensed under CC BY 4.0", with a link to the license.
