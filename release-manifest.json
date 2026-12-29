@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "release_version": "1.0.0-rc.12",
-  "license_ref": "MIT (templates, samples) + CC-BY-4.0 (checklist, guidance)",
+  "license_ref": "MIT (templates, samples) + CC-BY-4.0 (checklist, guidance) + CC0-1.0 (blank RETIRE.md)",
   "supported_operating_systems": [
     "macOS (tested in Phase 1)",
     "Linux (CI)",
@@ -11,18 +11,18 @@
   "included_assets": [
     {
       "path": "COVERAGE.md",
-      "size_bytes": 378,
-      "sha256": "0604c49c426e4af1bed2dbe766a8ffa79af90015496a0bc5267ba0b535bf1d99"
+      "size_bytes": 436,
+      "sha256": "ead489857343d3d16a352a9f4c0078f306aac7c1e250a10595018bef1dc30ba9"
     },
     {
       "path": "LICENSE.txt",
-      "size_bytes": 2259,
-      "sha256": "39d95d13135eabebe37ca1069c7f30f84155d2137e5b87ffe0339aa0ada59ad3"
+      "size_bytes": 2500,
+      "sha256": "4d02ed74c0c40249cb188868d3a110ac114ab0dad9ad0fdd10c52a10b6987d30"
     },
     {
       "path": "START-HERE.md",
-      "size_bytes": 1479,
-      "sha256": "54bd60c2976f983ec4e1604b2f0fba79b190f6e30151129259bcb63bce9d2809"
+      "size_bytes": 1609,
+      "sha256": "54c870065d1e5d1266719997cad406de048377f60ce6edcb29bf1249e49c960a"
     },
     {
       "path": "SUPPORT.md",
@@ -88,6 +88,121 @@
       "path": "pyproject.toml",
       "size_bytes": 623,
       "sha256": "c3bc1d0d71c9c111c9391aa13c25aca9e2675e2fe717968eb7053fb020f98b65"
+    },
+    {
+      "path": "retire-md/RETIRE-example.md",
+      "size_bytes": 954,
+      "sha256": "b3d53bdf7c8d50ac5a86f901052d9be199483446ab1cef406932e4647dc8ef21"
+    },
+    {
+      "path": "retire-md/RETIRE.md",
+      "size_bytes": 1122,
+      "sha256": "5421bf661ad6726cc69d35a2028e2ddd3f2541bf963cba3b4ada1b0b9a45fc51"
+    },
+    {
+      "path": "skills/retire-ai-agent/LICENSE.txt",
+      "size_bytes": 2272,
+      "sha256": "a602b2791f12c87159ba16142f00c3c084914215319ec733445bcab5026c50de"
+    },
+    {
+      "path": "skills/retire-ai-agent/SKILL.md",
+      "size_bytes": 7076,
+      "sha256": "96dc21431c9f5a99bf45f7612f0628d25e5e93095d22a2474ccefb6ef5887faa"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/RETIRE-example.md",
+      "size_bytes": 954,
+      "sha256": "b3d53bdf7c8d50ac5a86f901052d9be199483446ab1cef406932e4647dc8ef21"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/RETIRE.md",
+      "size_bytes": 1122,
+      "sha256": "5421bf661ad6726cc69d35a2028e2ddd3f2541bf963cba3b4ada1b0b9a45fc51"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/example-shared-credential.json",
+      "size_bytes": 6338,
+      "sha256": "4ef88bb5c53b368d35f1128cef04779df50f92be0e50b1072e81fd31e497304d"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/agents.csv",
+      "size_bytes": 214,
+      "sha256": "58883f1c7a9c456414dd6a1f9ca9c652374dff1c4a58c7326ee17adf782c42dc"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/credentials.csv",
+      "size_bytes": 151,
+      "sha256": "fb05daa9a389cbec21ba1ca7a80914d24fb4645d1934bed713dfa742119e9ae2"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/data_uses.csv",
+      "size_bytes": 133,
+      "sha256": "c5d10712a0844dcc6769ef55dfaf45e69ad16f39e448b1e6505c0688e5c2978e"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/dependencies.csv",
+      "size_bytes": 128,
+      "sha256": "d37759a320743f9f015edd16fa4b3d12a75424b4a81d101891e026daaf09eb83"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/evidence.csv",
+      "size_bytes": 184,
+      "sha256": "8b3c22aaa998b7668f0dc67e3b94e0d74103090939764af38e6a0a12ca5c73f4"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/findings.csv",
+      "size_bytes": 178,
+      "sha256": "3ba91f3a6b4901d41cb7a24f50c24ffa5c41ef6dbdfada26ec1fbae3e505fc6f"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/identities.csv",
+      "size_bytes": 118,
+      "sha256": "3c49d9c07ec834fc04395453a18a6ff6fe811c0cbf7a662f7890531cb613f8dd"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/owners.csv",
+      "size_bytes": 94,
+      "sha256": "be023d6fe05a27a687b45e801984a0166dd1bf999d8028ad3e1c607a5dc997ac"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/permissions.csv",
+      "size_bytes": 144,
+      "sha256": "bda1a3e584279989d01e7260bcb9c57248ae3ed0f62047f16e2b78244dbaacdc"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/retirements.csv",
+      "size_bytes": 152,
+      "sha256": "493968cd7d568393a5580109975c08c10d1f6e0f119586dcda51f8413c034a54"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/reviews.csv",
+      "size_bytes": 128,
+      "sha256": "18d22f115d708231d1c1c9ccd61a18543e67f7b5f1a70d73d699391a57964d82"
+    },
+    {
+      "path": "skills/retire-ai-agent/assets/templates/tools.csv",
+      "size_bytes": 109,
+      "sha256": "67b030ad42aad3f8951767c73dbbddb46afac5b42da87ded1cf07ac9575e4830"
+    },
+    {
+      "path": "skills/retire-ai-agent/references/read-only-checks.md",
+      "size_bytes": 2273,
+      "sha256": "c0255af70c079fc987acd59eac99e7f513e3a0a79e815ca50dd66f74ab8c11cb"
+    },
+    {
+      "path": "skills/retire-ai-agent/references/records.md",
+      "size_bytes": 2970,
+      "sha256": "8a091a627ea40238a26ad0e3fc2d233c51bab23b660708d2fbeae32a686005a3"
+    },
+    {
+      "path": "skills/retire-ai-agent/references/retire-md.md",
+      "size_bytes": 4480,
+      "sha256": "c8a1342076ef3d3d122841d6bc4cee1053e23058776bd16b19fd72f7fdbb5c61"
+    },
+    {
+      "path": "skills/retire-ai-agent/scripts/retire_check.py",
+      "size_bytes": 19981,
+      "sha256": "23d9c15a103154e4cd176de83592754a2501fd3e5382f2c9a60f26793518d024"
     },
     {
       "path": "spec/agent-retirement-checks.md",

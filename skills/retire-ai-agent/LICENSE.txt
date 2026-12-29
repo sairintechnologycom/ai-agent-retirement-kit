@@ -1,0 +1,48 @@
+SUNDOWN COMMUNITY EDITION — LICENSE
+
+Copyright (c) 2026 Swati Sonawane
+
+The Community Edition is offered under three licenses, by file type:
+
+1. Script, templates, data and sample files: MIT License
+   Applies to: scripts/*, assets/* (except assets/RETIRE.md).
+
+2. Written guidance: Creative Commons Attribution 4.0 International (CC BY 4.0)
+   Applies to: SKILL.md, references/*.
+   Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+   Attribution: "Sundown Agent Retirement Checklist by Swati Sonawane,
+   licensed under CC BY 4.0", with a link to the license.
+
+3. The blank template: CC0 1.0 Universal. Copy, change and share it without credit.
+   Applies to: assets/RETIRE.md only.
+   Full text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The "Sundown" name and logo are not licensed under any of these licenses.
+The paid Starter and Pro editions are not covered by this license.
+
+-------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 Swati Sonawane
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+No compliance certification, audit opinion or legal advice is provided or
+implied by any part of the Community Edition.

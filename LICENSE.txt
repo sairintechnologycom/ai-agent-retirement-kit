@@ -2,11 +2,12 @@ SUNDOWN COMMUNITY EDITION — LICENSE
 
 Copyright (c) 2026 Swati Sonawane
 
-The Community Edition is offered under two licenses, by file type:
+The Community Edition is offered under three licenses, by file type:
 
 1. Script, templates, data and sample files: MIT License
    Applies to: tools/*, workspace/csv/*, examples/synthetic/*, prompts/*,
-   spec/*.json, spec/*.py, release-manifest.json and SHA256SUMS.txt.
+   spec/*.json, spec/*.py, retire-md/RETIRE-example.md, release-manifest.json
+   and SHA256SUMS.txt.
 
 2. Written guidance: Creative Commons Attribution 4.0 International (CC BY 4.0)
    Applies to: checklist/* (PDF and Markdown), spec/agent-retirement-checks.md,
@@ -15,7 +16,11 @@ The Community Edition is offered under two licenses, by file type:
    Attribution: "Sundown Agent Retirement Checklist by Swati Sonawane,
    licensed under CC BY 4.0", with a link to the license.
 
-The "Sundown" name and logo are not licensed under either license.
+3. The blank template: CC0 1.0 Universal. Copy, change and share it without credit.
+   Applies to: retire-md/RETIRE.md only.
+   Full text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The "Sundown" name and logo are not licensed under any of these licenses.
 The paid Starter and Pro editions are not covered by this license.
 
 -------------------------------------------------------------------------------

@@ -5,6 +5,7 @@
 ## Included Free Assets
 - `checklist/Sundown-Agent-Retirement-Checklist.pdf` (and `.md`)
 - `workspace/csv/` — Blank canonical CSV templates
+- `retire-md/` — `RETIRE.md`, a one-page shutdown plan to copy into an agent's repo while you build it, and a filled-in example
 - `tools/retire_check.py` — Reads your filled-in templates and lists what still blocks a retirement (needs Python 3.9 or later)
 - `spec/` — The eleven checks behind that script, and 20 test cases for checking your own tool
 - `pyproject.toml` — Lets uv or pipx install that script. You can ignore it otherwise

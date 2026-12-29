@@ -64,6 +64,52 @@ $ python3 spec/run_cases.py -- your-command {file} --agent {agent} --as-of {as_o
 
 Our own paid tool failed two of them until we fixed it. This is an open proposal: no standards body has reviewed it.
 
+## Still building the agent? Add a `RETIRE.md`
+
+Write the shutdown plan while you still know the answers. Copy this into the agent's folder as `RETIRE.md`, one file per agent, and replace each `UNKNOWN`:
+
+```markdown
+# Retiring this agent
+
+What someone needs to know to switch this agent off without leaving access behind.
+Replace each UNKNOWN. If you don't know yet, leave it.
+
+Never put a key, token or password in this file.
+In a public repo, write "see our private records" for Logins, Shared with and Keys.
+
+| What | Answer | Check |
+|---|---|---|
+| **Owner** | UNKNOWN (who decides, and a backup) | ARC-01 |
+| **Logins** | UNKNOWN (every account it runs as) | ARC-02 |
+| **Shared with** | UNKNOWN (what else uses those logins or keys) | ARC-03 |
+| **Keys** | UNKNOWN (where they are kept, not the keys) | ARC-05 |
+| **Starts from** | UNKNOWN (schedules, queues, webhooks by name, not address) | ARC-06 |
+| **If it stops** | UNKNOWN (what breaks, and what people do instead) | ARC-06 |
+| **Data** | UNKNOWN (what to keep or delete, and for how long) | ARC-07 |
+| **Review by** | UNKNOWN (a date to ask if it is still needed) | |
+
+Last checked: UNKNOWN (date and name)
+
+This is a plan, not proof. When you retire the agent, work through the
+[Agent Retirement Checks](https://sundown.sairintechnology.com/agent-retirement-checks.html).
+```
+
+A filled-in file says where an agent's access is. In a public repo, write "see our private records" for Logins, Shared with and Keys, and save those answers somewhere private. The file collects the starting facts for six of the eleven checks. You still do every check when you retire the agent. There's a [filled-in example](retire-md/RETIRE-example.md) too.
+
+## Use it from your AI coding tool
+
+[`skills/retire-ai-agent`](skills/retire-ai-agent/) is a skill for Claude Code and other tools that support agent skills. It drafts a `RETIRE.md` from your agent's code, or walks you through a retirement. To install it in your project:
+
+```console
+$ npx skills add sairintechnologycom/ai-agent-retirement-kit --skill retire-ai-agent
+```
+
+This runs the open-source `skills` installer, which needs Node.js. For Claude Code you can also copy the folder into `.claude/skills/` yourself.
+
+Then ask for what you need, such as "Write a RETIRE.md for this agent" or "Help me retire the refund bot".
+
+It reads, records and advises. It never switches anything off, and it asks before it looks at a live system. It has only been tried on made-up agents so far, so check what it writes. If it gets something wrong, please open an issue.
+
 ## Checklist
 
 1. **Confirm the owner.** Record one accountable owner and a backup. If nobody will claim the agent, settle that first: someone has to approve what follows.
@@ -85,6 +131,8 @@ Shorter tick-box version: [`checklist/`](checklist/) (Markdown and PDF).
 | Folder | Contents |
 |---|---|
 | [`spec/`](spec/) | The eleven checks, 20 test cases and a script to run them on your own tool |
+| [`retire-md/`](retire-md/) | `RETIRE.md`, a one-page shutdown plan for an agent you're building, and a filled-in example |
+| [`skills/`](skills/) | `retire-ai-agent`, a skill for AI coding tools, with its own copy of the templates and checker |
 | [`checklist/`](checklist/) | Retirement checklist, Markdown and PDF |
 | [`workspace/csv/`](workspace/csv/) | 12 blank templates: agents, owners, identities, credentials, permissions, tools, dependencies, data uses, evidence, findings, reviews, retirements |
 | [`tools/`](tools/) | `retire_check.py`, which checks your filled-in templates for blockers |
@@ -110,6 +158,6 @@ Know an agent that would pass all eleven checks and still have access? Open an i
 
 ## Licence and limits
 
-The scripts, test cases, templates, samples and prompts are MIT. The checks, checklist and written guidance are CC BY 4.0. See [`LICENSE.txt`](LICENSE.txt). This kit is not a certification, audit opinion or legal advice.
+The scripts, test cases, templates, samples and prompts are MIT. The checks, checklist and written guidance are CC BY 4.0. The blank `RETIRE.md` is CC0, so you can copy it without credit. See [`LICENSE.txt`](LICENSE.txt), and the skill's own copy in its folder. This kit is not a certification, audit opinion or legal advice.
 
 Made by Swati Sonawane. A paid edition that finds agents in your repos, plans retirements in order and writes reports is in preparation: [sundown.sairintechnology.com](https://sundown.sairintechnology.com/?src=github).
