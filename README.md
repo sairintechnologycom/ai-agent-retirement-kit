@@ -110,6 +110,12 @@ Then ask for what you need, such as "Write a RETIRE.md for this agent" or "Help 
 
 It reads, records and advises. It never switches anything off, and it asks before it looks at a live system. It has only been tried on made-up agents so far, so check what it writes. If it gets something wrong, please open an issue.
 
+## Using Microsoft Entra? See which agents were retired
+
+Entra drops deleted agents from its list after 30 days, and its logs of who deleted them after 7 to 30 days. [`labs/entra-retired-agents`](labs/entra-retired-agents/) saves that while it's still there: which agents were deleted or switched off, who did it, when, and whether anything has signed in as them since. You get a CSV to keep as a register or map to your CMDB.
+
+Unlike the checker, it signs in to Microsoft, with read-only permissions. It's experimental: we tried it with two test agents on one free tenant. **If you have Entra ID P1 or P2, please [try it and tell us what it gets wrong](labs/entra-retired-agents/#tell-us-what-it-gets-wrong).**
+
 ## Checklist
 
 1. **Confirm the owner.** Record one accountable owner and a backup. If nobody will claim the agent, settle that first: someone has to approve what follows.
@@ -136,6 +142,7 @@ Shorter tick-box version: [`checklist/`](checklist/) (Markdown and PDF).
 | [`checklist/`](checklist/) | Retirement checklist, Markdown and PDF |
 | [`workspace/csv/`](workspace/csv/) | 12 blank templates: agents, owners, identities, credentials, permissions, tools, dependencies, data uses, evidence, findings, reviews, retirements |
 | [`tools/`](tools/) | `retire_check.py`, which checks your filled-in templates for blockers |
+| [`labs/`](labs/) | Experiments. `entra-retired-agents` lists agents retired in Microsoft Entra |
 | [`examples/synthetic/`](examples/synthetic/) | 5 scenarios, including a shared credential, a live trigger and stale evidence |
 | [`prompts/`](prompts/) | 5 prompts for inventory and review notes |
 
